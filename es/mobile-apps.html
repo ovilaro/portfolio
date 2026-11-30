@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11151B" media="(prefers-color-scheme: dark)">
+<title>ABA English y Moddity: apps móviles · Oriol Vilaró Roca</title>
+<meta name="description" content="Apps móviles en Moddity (2014–2017): ABA English, la migración de Core Data a Realm y más de 20 apps para clientes.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Oriol Vilaró Roca">
+<meta property="og:title" content="ABA English y Moddity: apps móviles · Oriol Vilaró Roca">
+<meta property="og:description" content="Apps móviles en Moddity (2014–2017): ABA English, la migración de Core Data a Realm y más de 20 apps para clientes.">
+<meta property="og:url" content="https://ovilaro.github.io/portfolio/es/mobile-apps.html">
+<meta property="og:image" content="https://ovilaro.github.io/portfolio/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site-header">
+  <div class="site-left">
+    <a class="back" href="../es/index.html">← Portfolio</a>
+    <a class="brand" href="../es/index.html">Oriol Vilaró Roca</a>
+  </div>
+  <nav class="langs" aria-label="Language / Idioma">
+    <a class="lang" data-lang="en" href="../en/mobile-apps.html">EN</a>
+    <a class="lang" data-lang="ca" href="../ca/mobile-apps.html">CA</a>
+    <a class="lang" data-lang="es" href="../es/mobile-apps.html">ES</a>
+    <a class="cv" href="cv.html">CV</a>
+  </nav>
+</header>
+<main>
+<h1 id="aba-english-y-moddity-apps-móviles">ABA English y Moddity: apps móviles</h1>
+<p>Entre 2014 y 2017 fui uno de los dos leads técnicos de Moddity, una empresa de 7-8 personas, y lideré 2-3 programadores. Entregamos más de 20 apps para clientes en iOS y Android; la más grande fue la app nativa de ABA English, hecha desde cero con un equipo de 4-5 personas.</p>
+<h2 id="ficha-rápida">Ficha rápida</h2>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rol</strong></td>
+<td>Uno de los dos leads técnicos · iOS</td>
+</tr>
+<tr>
+<td><strong>Empresa</strong></td>
+<td>Moddity (7-8 personas)</td>
+</tr>
+<tr>
+<td><strong>Período</strong></td>
+<td>2014–2017</td>
+</tr>
+<tr>
+<td><strong>Equipo</strong></td>
+<td>2-3 programadores</td>
+</tr>
+<tr>
+<td><strong>Plataformas</strong></td>
+<td>iOS (Objective-C y Swift) y Android</td>
+</tr>
+<tr>
+<td><strong>Clientes</strong></td>
+<td>Ulabox, Foster's Hollywood, aeropuerto de Santiago de Chile y más de 20 apps</td>
+</tr>
+<tr>
+<td><strong>Backend</strong></td>
+<td>AWS (EC2), Node.js, MongoDB</td>
+</tr>
+</tbody>
+</table>
+<h2 id="aba-english">ABA English</h2>
+<p>ABA English es una plataforma de aprendizaje de inglés con 10 M de usuarios entre web y app (cifra de la plataforma, no de la app). Con un equipo de 4-5 personas hicimos la app nativa desde cero y la mantuvimos con el equipo interno de la empresa.</p>
+<h2 id="migración-de-core-data-a-realm">Migración de Core Data a Realm</h2>
+<p>Ya había trabajado con Realm en proyectos anteriores. En la app de ABA English propuse y llevé a cabo la migración de Core Data a Realm, y superamos el 99 % de sesiones sin crashes.</p>
+<h2 id="api-de-notificaciones-de-vuelos">API de notificaciones de vuelos</h2>
+<p>Para la app del aeropuerto de Santiago de Chile creé en AWS (EC2) una API con Node.js y MongoDB que enviaba las notificaciones de vuelos.</p>
+<h2 id="más-de-20-apps-para-clientes">Más de 20 apps para clientes</h2>
+<p>Entre 2014 y 2017 entregamos más de 20 apps para clientes como Ulabox, Foster's Hollywood o el aeropuerto de Santiago de Chile, en iOS (Objective-C y Swift) y Android. Presupuestaba y dimensionaba los proyectos antes de cerrarlos con el cliente.</p>
+</main>
+<footer class="site-footer">
+  <p><a href="../es/index.html">Portfolio</a> · <a href="https://www.linkedin.com/in/oriolvilaro/">LinkedIn</a> · <a href="https://github.com/ovilaro">GitHub</a> · <a class="mail" data-mu="ovilaro" data-md="fastmail.com" hidden></a><noscript><span class="mail-ns">ovilaro [arrova] fastmail [punt] com</span></noscript></p>
+</footer>
+<script>
+document.querySelectorAll('a.lang').forEach(function (el) {
+  el.addEventListener('click', function () {
+    try { localStorage.setItem('portfolio-lang', el.dataset.lang); } catch (e) {}
+  });
+});
+document.querySelectorAll('a.mail').forEach(function (el) {
+  var addr = el.dataset.mu + '@' + el.dataset.md;
+  el.href = 'mailto:' + addr;
+  el.textContent = addr;
+  el.hidden = false;
+});
+</script>
+</body>
+</html>

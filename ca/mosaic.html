@@ -6,12 +6,12 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#11151B" media="(prefers-color-scheme: dark)">
 <title>Mosaic · Oriol Vilaró Roca</title>
-<meta name="description" content="Portfolio d'Oriol Vilaró Roca. Videojocs i aplicacions mòbils, amb captures, destacats i premsa.">
+<meta name="description" content="Mosaic: app Flutter de codi obert per catalogar videojocs i llibres, amb manteniment assistit per agents.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Oriol Vilaró Roca">
 <meta property="og:title" content="Mosaic · Oriol Vilaró Roca">
-<meta property="og:description" content="Portfolio d'Oriol Vilaró Roca. Videojocs i aplicacions mòbils, amb captures, destacats i premsa.">
+<meta property="og:description" content="Mosaic: app Flutter de codi obert per catalogar videojocs i llibres, amb manteniment assistit per agents.">
 <meta property="og:url" content="https://ovilaro.github.io/portfolio/ca/mosaic.html">
 <meta property="og:image" content="https://ovilaro.github.io/portfolio/assets/mosaic/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -37,7 +37,7 @@
 <main>
 <h1 id="mosaic">Mosaic</h1>
 <p>Aplicació de gestió de l'oci feta amb Flutter, per catalogar videojocs i llibres en un sol lloc: cerca a bases de dades en línia, estat de progrés i graella tipus cascada amb les portades. Totes les dades es guarden al dispositiu, sense compte.</p>
-<p>Va començar com a projecte final del curs de Flutter (desembre de 2025), desenvolupat per mi sense cap eina d'IA, i des d'aleshores ha continuat creixent.</p>
+<p>Va començar com a projecte final del curs de Flutter (desembre de 2025) i des d'aleshores ha continuat creixent.</p>
 <h2 id="vídeo-de-lentrega-desembre-de-2025">Vídeo de l'entrega (desembre de 2025)</h2>
 <p>Enregistrat en el moment de tancar el curs, abans que el projecte continués creixent.</p>
 <div class="video portrait">
@@ -106,7 +106,7 @@ El teu navegador no pot reproduir aquest vídeo. <a href="../assets/mosaic/entre
 <li><strong>Disseny adaptable (en curs)</strong> — a partir de 900 px d'amplada (per exemple, macOS d'escriptori), la graella i el detall es mostren costat a costat; en amplades molt grans, el cos del detall es divideix en dues columnes.</li>
 </ul>
 <h2 id="mètode">Mètode</h2>
-<p>Vaig fer el curs de Flutter per aprendre'n i el projecte final va ser Mosaic, sense cap agent pel mig. En acabar, vaig voler aprendre programació agèntica i vaig fer servir Mosaic com a camp de pràctiques: l'objectiu era aprendre a fer anar agents, i la millora de l'app va venir de retruc. Des d'aleshores el projecte es porta així: un document de convencions al repositori, <code>AGENTS.md</code>, descriu l'arquitectura, el model de dades, el tema, les regles de les API i el catàleg de widgets, i qualsevol sessió comença amb el mateix context i les mateixes regles en lloc d'un encàrrec improvisat.</p>
+<p>Vaig fer el curs de Flutter per aprendre'n i el projecte final va ser Mosaic. En acabar, vaig voler aprendre programació agèntica i vaig fer servir Mosaic com a camp de pràctiques: l'objectiu era aprendre a fer anar agents, i la millora de l'app va venir de retruc. Des d'aleshores el projecte es porta així: un document de convencions al repositori, <code>AGENTS.md</code>, descriu l'arquitectura, el model de dades, el tema, les regles de les API i el catàleg de widgets, i qualsevol sessió comença amb el mateix context i les mateixes regles en lloc d'un encàrrec improvisat.</p>
 <ul>
 <li><strong>Convencions al repositori</strong> — <code>AGENTS.md</code> és a l'arrel des de l'abril del 2026 i s'ha anat revisant amb el projecte.</li>
 <li><strong>Regles dures</strong> — els fitxers generats (<code>.g.dart</code> i l'esquema de Hive) no es toquen a mà: qualsevol canvi de model passa per <code>build_runner</code>.</li>
@@ -116,7 +116,7 @@ El teu navegador no pot reproduir aquest vídeo. <a href="../assets/mosaic/entre
 <p>Mosaic és el projecte final del curs de Flutter (desembre de 2025) i el vaig desenvolupar jo, sense cap eina d'IA. En acabar el curs vaig començar a aprendre eines agèntiques per interès propi i les vaig practicar amb l'app. Des de l'abril del 2026 les sessions són agèntiques: jo defineixo el problema i les regles, l'agent proposa el canvi i jo el reviso, el provo i el commito. Cap canvi arriba al repositori sense aquesta revisió.</p>
 <h3 id="avaluació-dagents">Avaluació d'agents</h3>
 <p>Banc de proves: revisió de canvis pendents amb models locals sobre una RTX 2060 de 12 GB i 32 GB de DDR4, d'Ollama a llama.cpp. Després de comparar quantitzacions i models (Qwen3.8 27B, Qwen3.5 9B, Qwen3.5 35B-A3B MoE, Gemma 3 i Gemma 4), em vaig quedar amb <strong>Qwen3.6-35B-A3B MoE en UD-IQ3_XXS</strong>, amb offload i 128k de context (64k quan activo la visió). Al núvol vaig provar Ollama Cloud, Codex i Claude Code, i em vaig quedar amb <strong>OpenCode Go amb DeepSeek 4.1 Flash</strong> pel cost/intel·ligència, amb el Qwen local com a fallback.</p>
-<p>El que comparo és el <strong>code review</strong> que em dona cada model: jo sé quins canvis hi ha i quins falten, i miro quin els encerta, quins s'inventa i quins se li escapen. El codi AGPL fa de veritat de referència.</p>
+<p>El que comparo és el <strong>code review</strong> que em dona cada model: jo sé quins canvis hi ha i quins falten, i miro quin els encerta, quins s'inventa i quins se li escapen. Com que el codi és obert (AGPL), ho puc comprovar contra el repositori.</p>
 <p>La tria no va per popularitat: miro cost per sessió, peticions per euro i retenció de dades (ZDR).</p>
 <h2 id="decisions-tècniques">Decisions tècniques</h2>
 <ul>
