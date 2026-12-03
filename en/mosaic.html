@@ -121,7 +121,7 @@ Your browser can’t play this video. <a href="../assets/mosaic/entrega-curs.mp4
 <h2 id="technical-decisions">Technical decisions</h2>
 <ul>
 <li><strong>Hive CE instead of Isar</strong> — Isar Community had all but stopped being maintained, which blocked Flutter upgrades. The migration was my call and I did it quickly with AI assistance; the app had no production data yet, so there was nothing to lose. The result: Flutter upgrades unblocked and <code>build_runner</code> up to date (2.15.1 → 2.16.1).</li>
-<li><strong>Swift Package Manager instead of CocoaPods</strong> — CocoaPods is in maintenance mode and its registry becomes read-only on 2 December 2026; Flutter already defaults to Swift Package Manager. I migrated the project so it wouldn’t be stuck without dependency updates. The result: native builds on iOS and macOS, with no pods in between.</li>
+<li><strong>Swift Package Manager instead of CocoaPods</strong> — CocoaPods is in maintenance mode and its registry became read-only on 2 December 2026; Flutter already defaults to Swift Package Manager. I migrated the project so it wouldn’t be stuck without dependency updates. The result: native builds on iOS and macOS, with no pods in between.</li>
 </ul>
 <h2 id="screenshots">Screenshots</h2>
 <h3 id="delivery-screenshots-december-2025">Delivery screenshots (December 2025)</h3>
