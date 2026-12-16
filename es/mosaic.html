@@ -37,7 +37,7 @@
 <main>
 <h1 id="mosaic">Mosaic</h1>
 <p>Aplicación de gestión del ocio hecha con Flutter, para catalogar videojuegos y libros en un solo lugar: búsqueda en bases de datos en línea, estado de progreso y cuadrícula en cascada con las portadas. Todos los datos se guardan en el dispositivo, sin cuenta.</p>
-<p>Empezó como proyecto final del curso de Flutter (diciembre de 2025) y desde entonces ha seguido creciendo.</p>
+<p>Empezó como proyecto final del curso de Flutter (diciembre de 2025) y desde entonces ha seguido creciendo. La desarrollé yo mismo, sin herramientas de IA; los agentes llegaron más adelante, en 2026, como campo de prácticas para aprender a usarlos. El flujo de trabajo con agentes y la evaluación de modelos tienen una ficha propia: <a href="ia.html">IA y agentes</a>.</p>
 <h2 id="vídeo-de-la-entrega-diciembre-de-2025">Vídeo de la entrega (diciembre de 2025)</h2>
 <p>Grabado al cerrar el curso, antes de que el proyecto siguiera creciendo.</p>
 <div class="video portrait">
@@ -105,23 +105,11 @@ Tu navegador no puede reproducir este vídeo. <a href="../assets/mosaic/entrega-
 <li><strong>Offline-first</strong> — datos locales con Hive CE, sin cuenta.</li>
 <li><strong>Diseño adaptable (en curso)</strong> — a partir de 900 px de ancho (por ejemplo, macOS de escritorio), la cuadrícula y el detalle se muestran lado a lado; en anchos muy grandes, el cuerpo del detalle se divide en dos columnas.</li>
 </ul>
-<h2 id="método">Método</h2>
-<p>Hice el curso de Flutter para aprender y el proyecto final fue Mosaic. Al terminarlo quise aprender programación agéntica y usé Mosaic como campo de prácticas: el objetivo era aprender a usar agentes, y la mejora de la app vino de rebote. Desde entonces el proyecto se lleva así: un documento de convenciones en el repositorio, <code>AGENTS.md</code>, describe la arquitectura, el modelo de datos, el tema, las reglas de las API y el catálogo de widgets, y cualquier sesión empieza con el mismo contexto y las mismas reglas en lugar de un encargo improvisado.</p>
-<ul>
-<li><strong>Convenciones en el repositorio</strong> — <code>AGENTS.md</code> está en la raíz desde abril de 2026 y se ha ido revisando con el proyecto.</li>
-<li><strong>Reglas duras</strong> — los archivos generados (<code>.g.dart</code> y el esquema de Hive) no se tocan a mano: cualquier cambio de modelo pasa por <code>build_runner</code>.</li>
-<li><strong>Trabajo hecho con este flujo</strong> — migración de Isar Community a Hive CE (que desbloqueó <code>build_runner</code> 2.15.1 → 2.16.1), sustitución de CocoaPods por Swift Package Manager en iOS y macOS, y toolchain al día (Flutter 3.47.6, AGP 9.1.0, Gradle 9.3.1, Kotlin 2.4.0).</li>
-</ul>
-<h3 id="escrito-por-mí-los-agentes-después">Escrito por mí; los agentes, después</h3>
-<p>Mosaic es el proyecto final del curso de Flutter (diciembre de 2025) y lo desarrollé yo, sin ninguna herramienta de IA. Al terminar el curso empecé a aprender herramientas agénticas por interés propio y las practiqué con la app. Desde abril de 2026 las sesiones son agénticas: yo defino el problema y las reglas, el agente propone el cambio y yo lo reviso, lo pruebo y lo commiteo. Ningún cambio llega al repositorio sin esa revisión.</p>
-<h3 id="evaluación-de-agentes">Evaluación de agentes</h3>
-<p>Banco de pruebas: revisión de cambios pendientes con modelos locales sobre una RTX 2060 de 12 GB y 32 GB de DDR4, de Ollama a llama.cpp. Comparé los Qwen 3.5 y 3.6 de 35B-A3B, el Qwen 3.8 de 27B y el Gemma 4 de 26B con varias cuantizaciones, y me quedé con <strong>Qwen3.6-35B-A3B UD-IQ3_S</strong> a 64k de contexto (32k con visión): unos <strong>37 tok/s</strong>, frente a los <strong>3,5 tok/s</strong> de un denso de 27B. Subir a IQ4_XS costaba un <strong>28 % de velocidad</strong> sin mejorar la revisión. En la nube probé Ollama Cloud, Codex y Claude Code, y me quedé con <strong>OpenCode Go con DeepSeek 4.1 Flash</strong> por coste/inteligencia, con el Qwen local como fallback.</p>
-<p>Diez revisiones del mismo diff con siete configuraciones locales. Lo que comparo es el <strong>code review</strong> que me da cada modelo: yo sé qué cambios hay y cuáles faltan, y miro cuál acierta, cuáles se inventa y cuáles se le escapan. Como el código es abierto (AGPL), puedo comprobarlo contra el repositorio. Y el mismo modelo, con el mismo prompt, encontró un fallo en una pasada y dio un visto bueno falso en la siguiente: una sola muestra no demuestra nada.</p>
-<p>La elección no va por popularidad: miro coste por sesión, peticiones por euro y retención de datos (ZDR).</p>
 <h2 id="decisiones-técnicas">Decisiones técnicas</h2>
 <ul>
 <li><strong>Hive CE en lugar de Isar</strong> — Isar Community prácticamente había dejado de mantenerse y me bloqueaba las actualizaciones de Flutter. La migración fue decisión mía y la hice rápidamente con ayuda de la IA; la app aún no tenía datos en producción, así que no había nada que perder. El resultado: actualizaciones de Flutter desbloqueadas y <code>build_runner</code> al día (2.15.1 → 2.16.1).</li>
 <li><strong>Swift Package Manager en lugar de CocoaPods</strong> — CocoaPods está en mantenimiento y su registro quedó congelado el 2 de diciembre de 2026; Flutter ya usa Swift Package Manager por defecto. Migré el proyecto para no quedarme sin actualizaciones de dependencias. El resultado: builds nativos en iOS y macOS, sin pods por medio.</li>
+<li><strong>Toolchain al día</strong> — Flutter 3.47.6, AGP 9.1.0, Gradle 9.3.1, Kotlin 2.4.0.</li>
 </ul>
 <h2 id="capturas">Capturas</h2>
 <h3 id="capturas-de-la-entrega-diciembre-de-2025">Capturas de la entrega (diciembre de 2025)</h3>

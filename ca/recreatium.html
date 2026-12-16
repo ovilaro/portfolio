@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11151B" media="(prefers-color-scheme: dark)">
+<title>Recreatium · Oriol Vilaró Roca</title>
+<meta name="description" content="Recreatium: reescriptura nativa de Mosaic en Swift i SwiftUI per catalogar videojocs i llibres, amb 197 tests i 5 rondes de QA.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Oriol Vilaró Roca">
+<meta property="og:title" content="Recreatium · Oriol Vilaró Roca">
+<meta property="og:description" content="Recreatium: reescriptura nativa de Mosaic en Swift i SwiftUI per catalogar videojocs i llibres, amb 197 tests i 5 rondes de QA.">
+<meta property="og:url" content="https://ovilaro.github.io/portfolio/ca/recreatium.html">
+<meta property="og:image" content="https://ovilaro.github.io/portfolio/assets/recreatium/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ca_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site-header">
+  <div class="site-left">
+    <a class="back" href="../ca/index.html">← Portfolio</a>
+    <a class="brand" href="../ca/index.html">Oriol Vilaró Roca</a>
+  </div>
+  <nav class="langs" aria-label="Language / Idioma">
+    <a class="lang" data-lang="en" href="../en/recreatium.html">EN</a>
+    <a class="lang" data-lang="ca" href="../ca/recreatium.html">CA</a>
+    <a class="lang" data-lang="es" href="../es/recreatium.html">ES</a>
+    <a class="cv" href="cv.html">CV</a>
+  </nav>
+</header>
+<main>
+<h1 id="recreatium">Recreatium</h1>
+<p>Aplicació nativa per a iOS, feta amb Swift i SwiftUI, per catalogar videojocs i llibres: cerca a IGDB i Open Library, tres prestatges i una graella tipus cascada amb les portades. La col·lecció viu al dispositiu, funciona sense connexió i no demana cap compte.</p>
+<p>És la reescriptura nativa de Mosaic (l’app Flutter): mateix contracte de dades, clients natius i, més endavant, un servei de sincronització opcional. Avui només existeix el client d’iOS; l’Android i el servei estan pendents.</p>
+<h2 id="fitxa-ràpida">Fitxa ràpida</h2>
+<table>
+<thead>
+<tr>
+<th>Camp</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rol</strong></td>
+<td>Disseny i desenvolupament propi</td>
+</tr>
+<tr>
+<td><strong>Any</strong></td>
+<td>2026–actual</td>
+</tr>
+<tr>
+<td><strong>Plataformes</strong></td>
+<td>iOS (Android i servei de sincronització pendents)</td>
+</tr>
+<tr>
+<td><strong>Tecnologia</strong></td>
+<td>Swift 6, SwiftUI, Liquid Glass, GRDB (SQLite), concurrència estricta</td>
+</tr>
+<tr>
+<td><strong>Contracte compartit</strong></td>
+<td>Esquema SQL, esquema JSON, fixtures, ids deterministes i regles de fusió, validats amb un verificador</td>
+</tr>
+<tr>
+<td><strong>Tests</strong></td>
+<td>197 automatitzats (119 de paquet, 68 unitaris i 10 d’UI en dispositiu), més el verificador de contracte i 5 rondes de QA manual</td>
+</tr>
+<tr>
+<td><strong>Estat</strong></td>
+<td>0.1.0 (1) a TestFlight intern; en Beta App Review</td>
+</tr>
+<tr>
+<td><strong>Llicència</strong></td>
+<td>AGPL-3.0</td>
+</tr>
+<tr>
+<td><strong>Codi</strong></td>
+<td><a href="https://github.com/ovilaro/recreatium">github.com/ovilaro/recreatium</a> · <a href="https://ovilaro.github.io/recreatium/">Web</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="context">Context</h2>
+<ul>
+<li><strong>Per què una reescriptura</strong> — Mosaic, l’app de 2025, era en Flutter. Recreatium en pren el contracte (models, esquema, ids i regles de fusió) i el porta a clients nadius. El motiu és triple: aprofundir en la programació agèntica, actualitzar-me en desenvolupament natiu d’iOS i, en un futur proper, aprendre Android i el servei, per poder fer un producte rodó.</li>
+<li><strong>La proposta</strong> — la mateixa: una app per gestionar l’oci que volem consumir, local-first, sense compte i sense telemetria. La sincronització opcional, encara pendent, està dissenyada perquè la col·lecció es xifi al dispositiu i el servidor no la pugui llegir.</li>
+<li><strong>El mètode</strong> — és el projecte on el treball amb agents ha arribat més lluny: especificació al detall, revisió de codi amb diferents models, tests automàtics i cinc rondes de QA. El flux i la verificació són a la fitxa <a href="ia.html">IA i agents</a>.</li>
+</ul>
+<h2 id="funcions">Funcions</h2>
+<ul>
+<li><strong>Cerca i afegir</strong> — jocs via IGDB i llibres via Open Library.</li>
+<li><strong>Tres prestatges</strong> — Sense començar, En curs i Acabat, amb una graella tipus cascada de portades.</li>
+<li><strong>Fitxa de detall</strong> — portada, descripció, fragments, taula de metadades, canvi d’estat, compartir i esborrar.</li>
+<li><strong>Filtres i ordenació</strong> — per categoria i per data d’alta o de modificació, ascendent o descendent.</li>
+<li><strong>Offline-first</strong> — la col·lecció és en una base de dades local i l’app funciona en mode avió.</li>
+<li><strong>Temes</strong> — clar, fosc o segons el sistema.</li>
+<li><strong>Exportar i importar</strong> — un fitxer JSON llegible per moure la col·lecció entre dispositius; en importar substitueix la col·lecció local.</li>
+<li><strong>Ajustos i informació</strong> — aparença, fitxa de l’app, llicència i agraïments de les llibreries, declaració de privadesa i les accions de dades.</li>
+<li><strong>Sense telemetria</strong> — ni analítica, ni seguiment, ni SDK de tercers als clients.</li>
+</ul>
+<h2 id="tests-i-qa">Tests i QA</h2>
+<ul>
+<li><strong>Tres capes automàtiques</strong> — 119 tests de paquet (models, store GRDB amb migracions, xarxa amb un stub, fixtures i ajustos), 68 unitaris d’app (màquines d’estat dels view models amb repositoris falsos) i 10 d’UI en un iPhone (les quatre pestanyes, cerca, filtres, canvis d’estat, esborrar, llegibilitat XXXL i ajustos).</li>
+<li><strong>Verificador de contracte</strong> — un script en Python valida l’esquema SQL, l’esquema JSON, els fixtures, els ids deterministes i les regles de fusió; les implementacions d’Android i del servei s’hi hauran de validar igual que la d’iOS. Corre a GitHub Actions.</li>
+<li><strong>Cinc rondes de QA manual</strong> — en un iPhone físic, amb cada troballa escrita amb les opcions i la decisió, i tancada per un commit. La ronda 1 va trobar vuit problemes (caché d’imatges, estat del filtre, barra de pestanyes, recents de cerca, confirmació d’esborrat, compartir buit); les rondes 2 a 5, quatre, dos, dos i tres més.</li>
+</ul>
+<h2 id="decisions-tècniques">Decisions tècniques</h2>
+<ul>
+<li><strong>Swift 6 i concurrència estricta</strong> — l’app i el paquet <code>MosaicCore</code> compilen en mode Swift 6 amb comprovació completa de concurrència; el nucli no depèn de SwiftUI i es prova amb <code>swift test</code> en segons, sense simulador.</li>
+<li><strong>GRDB sobre SQLite</strong> — la col·lecció viu en una base de dades local amb migracions versionades.</li>
+<li><strong>Contracte compartit</strong> — <code>shared/</code> defineix l’esquema SQL, l’esquema JSON, els fixtures, els ids deterministes i les regles de fusió, perquè els clients no divergeixin. El monorepo versiona els tres productes junts.</li>
+<li><strong>Servidor cec (disseny)</strong> — si s’activa la sincronització, els elements es xifren al dispositiu amb AES-256-GCM i el servei només desa blobs opacs; compte anònim, clau de sincronització i emparellament per QR. Encara no està implementat.</li>
+<li><strong>Exportació llegible</strong> — JSON amb <code>format</code> i <code>schemaVersion</code>; importar substitueix la col·lecció local en una transacció i res no s’esborra mai de debò (tombstones).</li>
+<li><strong>Sense telemetria</strong> — ni analítica, ni seguiment, ni SDK de tercers.</li>
+</ul>
+<h2 id="estat-i-següents-passos">Estat i següents passos</h2>
+<ul>
+<li><strong>Fet</strong> — primera versió del client iOS (fases IOS0a–IOS8a, sense la sincronització): cerca, prestatges, detall, filtres, ajustos i exportar/importar.</li>
+<li><strong>Ara</strong> — 0.1.0 (1) instal·lat per TestFlight intern i en Beta App Review; proves en un iPhone físic.</li>
+<li><strong>Pendent</strong> — client Android amb Jetpack Compose i servei de sincronització amb TypeScript, Fastify i Postgres, i la resta de fases fins a l’App Store.</li>
+</ul>
+<h2 id="captures">Captures</h2>
+<img loading="lazy" decoding="async" src="../assets/recreatium/shelf-light.jpg" alt="Recreatium: prestatge Not Started amb una graella de portades de jocs i llibres">
+
+<img loading="lazy" decoding="async" src="../assets/recreatium/search-results.jpg" alt="Recreatium: resultats de cerca d’un joc, amb els botons d’afegir i treure a cada resultat">
+
+<img loading="lazy" decoding="async" src="../assets/recreatium/filter-sheet.jpg" alt="Recreatium: fulla de filtres amb els interruptors de jocs i llibres">
+
+<img loading="lazy" decoding="async" src="../assets/recreatium/sort-menu.jpg" alt="Recreatium: menú d’ordenació per data d’alta o de modificació">
+
+<img loading="lazy" decoding="async" src="../assets/recreatium/detail-game-top.jpg" alt="Recreatium: fitxa d’un joc amb portada, selector d’estat i descripció">
+
+<img loading="lazy" decoding="async" src="../assets/recreatium/detail-game-bottom.jpg" alt="Recreatium: part inferior de la fitxa d’un joc amb història i metadades">
+
+<img loading="lazy" decoding="async" src="../assets/recreatium/detail-book-top.jpg" alt="Recreatium: fitxa d’un llibre amb portada, selector d’estat i descripció">
+
+<img loading="lazy" decoding="async" src="../assets/recreatium/detail-book-excerpt.jpg" alt="Recreatium: fragment d’un llibre, primera frase i matèries">
+
+<img loading="lazy" decoding="async" src="../assets/recreatium/detail-book-metadata.jpg" alt="Recreatium: taula de metadades d’un llibre amb editorial, ISBN, pàgines i personatges">
+
+<img loading="lazy" decoding="async" src="../assets/recreatium/shelf-scrolled.jpg" alt="Recreatium: la graella desplaçada en mode fosc, amb jocs i llibres">
+
+<img loading="lazy" decoding="async" src="../assets/recreatium/detail-dark-top.jpg" alt="Recreatium: fitxa en mode fosc amb portada, selector d’estat i descripció">
+
+<img loading="lazy" decoding="async" src="../assets/recreatium/detail-dark-bottom.jpg" alt="Recreatium: continuació de la fitxa en mode fosc amb història i metadades">
+
+<p><em>Captures de l’iPhone; la interfície és en anglès, com als documents del repositori. Són del build de desembre de 2026, abans del canvi de nom a Recreatium.</em></p>
+</main>
+<footer class="site-footer">
+  <p><a href="../ca/index.html">Portfolio</a> · <a href="https://www.linkedin.com/in/oriolvilaro/">LinkedIn</a> · <a href="https://github.com/ovilaro">GitHub</a> · <a class="mail" data-mu="ovilaro" data-md="fastmail.com" hidden></a><noscript><span class="mail-ns">ovilaro [arrova] fastmail [punt] com</span></noscript></p>
+</footer>
+<script>
+document.querySelectorAll('a.lang').forEach(function (el) {
+  el.addEventListener('click', function () {
+    try { localStorage.setItem('portfolio-lang', el.dataset.lang); } catch (e) {}
+  });
+});
+document.querySelectorAll('a.mail').forEach(function (el) {
+  var addr = el.dataset.mu + '@' + el.dataset.md;
+  el.href = 'mailto:' + addr;
+  el.textContent = addr;
+  el.hidden = false;
+});
+</script>
+</body>
+</html>

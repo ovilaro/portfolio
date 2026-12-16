@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11151B" media="(prefers-color-scheme: dark)">
+<title>IA i agents · Oriol Vilaró Roca</title>
+<meta name="description" content="IA i agents: com treballo amb models i agents a Mosaic (Flutter) i Recreatium (iOS), amb el banc de proves i l'avaluació de models.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Oriol Vilaró Roca">
+<meta property="og:title" content="IA i agents · Oriol Vilaró Roca">
+<meta property="og:description" content="IA i agents: com treballo amb models i agents a Mosaic (Flutter) i Recreatium (iOS), amb el banc de proves i l'avaluació de models.">
+<meta property="og:url" content="https://ovilaro.github.io/portfolio/ca/ia.html">
+<meta property="og:image" content="https://ovilaro.github.io/portfolio/assets/ia/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ca_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site-header">
+  <div class="site-left">
+    <a class="back" href="../ca/index.html">← Portfolio</a>
+    <a class="brand" href="../ca/index.html">Oriol Vilaró Roca</a>
+  </div>
+  <nav class="langs" aria-label="Language / Idioma">
+    <a class="lang" data-lang="en" href="../en/ia.html">EN</a>
+    <a class="lang" data-lang="ca" href="../ca/ia.html">CA</a>
+    <a class="lang" data-lang="es" href="../es/ia.html">ES</a>
+    <a class="cv" href="cv.html">CV</a>
+  </nav>
+</header>
+<main>
+<h1 id="ia-i-agents">IA i agents</h1>
+<p>Com treballo amb models i agents d’IA en dos projectes: Mosaic (Flutter) i Recreatium (iOS natiu). La regla és la mateixa als dos: les convencions viuen al repositori, cada canvi el reviso jo i es prova amb tests, i per triar model miro cost, encerts i retenció de dades.</p>
+<h2 id="fitxa-ràpida">Fitxa ràpida</h2>
+<table>
+<thead>
+<tr>
+<th>Camp</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>On</strong></td>
+<td>Mosaic (Flutter) i Recreatium (iOS natiu)</td>
+</tr>
+<tr>
+<td><strong>Eines</strong></td>
+<td>Codex, Claude Code, OpenCode, Plannotator</td>
+</tr>
+<tr>
+<td><strong>Model local</strong></td>
+<td>Qwen3.6-35B-A3B UD-IQ3_S a llama.cpp, sobre una RTX 2060 de 12 GB</td>
+</tr>
+<tr>
+<td><strong>Núvol</strong></td>
+<td>OpenCode Go amb DeepSeek 4.1 Flash; provats també Ollama Cloud, Codex i Claude Code</td>
+</tr>
+<tr>
+<td><strong>Per tasca (Recreatium)</strong></td>
+<td>DeepSeek 4.1 Flash per planificar i desenvolupar; GLM-5.3 per revisar el pla; GLM-5.3-flash per revisar les etapes; Qwen3.8-max per a una segona revisió tècnica</td>
+</tr>
+<tr>
+<td><strong>Regles</strong></td>
+<td><code>AGENTS.md</code>, documents de pla i contracte compartit al repositori</td>
+</tr>
+<tr>
+<td><strong>Verificació</strong></td>
+<td>Tests automàtics, verificador de contracte, revisió del diff i QA manual</td>
+</tr>
+</tbody>
+</table>
+<h2 id="mosaic-flutter">Mosaic (Flutter)</h2>
+<p>Mosaic és el projecte final del curs de Flutter (desembre de 2025) i el vaig desenvolupar jo, sense cap eina d’IA. En acabar el curs vaig començar a aprendre eines agèntiques per interès propi i les vaig practicar amb l’app. Des de l’abril del 2026 les sessions són agèntiques: jo defineixo el problema i les regles, l’agent proposa el canvi i jo el reviso, el provo i el commito. Cap canvi arriba al repositori sense aquesta revisió.</p>
+<ul>
+<li><strong>Convencions al repositori</strong> — <code>AGENTS.md</code> és a l’arrel des de l’abril del 2026 i descriu l’arquitectura, el model de dades, el tema, les regles de les API i el catàleg de widgets; qualsevol sessió comença amb el mateix context i les mateixes regles en lloc d’un encàrrec improvisat.</li>
+<li><strong>Regles dures</strong> — els fitxers generats (<code>.g.dart</code> i l’esquema de Hive) no es toquen a mà: qualsevol canvi de model passa per <code>build_runner</code>.</li>
+<li><strong>Treball fet amb aquest flux</strong> — migració d’Isar Community a Hive CE (que va desbloquejar <code>build_runner</code> 2.15.1 → 2.16.1), substitució de CocoaPods per Swift Package Manager a iOS i macOS, i toolchain al dia.</li>
+</ul>
+<h2 id="recreatium-ios">Recreatium (iOS)</h2>
+<p>Recreatium, la reescriptura nativa de Mosaic, es va escriure amb agents entre el 8 i el 16 de desembre de 2026: la primera versió del client d’iOS (fases IOS0a–IOS8a, sense la sincronització) en 73 commits. El principi és el mateix que a Mosaic, però aquí el flux és més avançat: els models es reparteixen els papers de planificar, desenvolupar i revisar, i els agents poden treballar en paral·lel en les tres plataformes —iOS, Android i el servei— de forma independent, cadascuna amb el seu propi àmbit de fitxers. El monorepo permet versionar els tres productes junts i que comparteixin el mateix contracte (<code>shared/</code>). És el projecte on el treball amb agents ha arribat més lluny: molta especificació, revisió de codi amb diferents models, tests i cinc rondes de QA.</p>
+<ul>
+<li><strong>Un model per tasca</strong> — <strong>DeepSeek 4.1 Flash</strong> per planificar i desenvolupar; <strong>GLM-5.3</strong> per revisar el pla; <strong>GLM-5.3-flash</strong> per revisar les etapes; <strong>Qwen3.8-max</strong> per a una segona revisió tècnica. Cada fase (IOS0a, IOS0b, IOS1…) té un encàrrec tancat i un àmbit de fitxers propi; l’orquestrador és l’únic que toca <code>shared/</code>, <code>docs/</code>, <code>AGENTS.md</code> i la configuració arrel.</li>
+<li><strong>Els documents són l’ordre</strong> — cada fase comença amb el seu document de pla (<code>docs/ios-plan.md</code>, <code>android-plan.md</code>, <code>server-plan.md</code>), que defineix la feina, els criteris d’acceptació i les proves. El contracte (<code>shared/</code>) és la font de veritat per a les dades, i el verificador en comprova l’esquema, els fixtures i les regles de fusió.</li>
+<li><strong>Res es dona per bo sense prova</strong> — cada fase ha de deixar <code>swift build</code> i <code>xcodebuild build</code> en verd i afegir tests; el paquet <code>MosaicCore</code> passa 119 tests en segons, i els 68 unitaris i 10 d’UI corren en un iPhone. El verificador de contracte corre a GitHub Actions.</li>
+<li><strong>Projecte generat per evitar conflictes</strong> — el <code>.xcodeproj</code> es regenera amb XcodeGen i és ignorat per git, de manera que dos agents no poden xocar en un fitxer binari.</li>
+<li><strong>Nota d’aprenentatge per fase</strong> — cada fase tanca amb una nota breu a <code>docs/learning/</code> amb els conceptes coberts i un exercici.</li>
+<li><strong>Revisió i QA humans</strong> — els canvis els reviso jo; cinc rondes de QA manual en un iPhone físic, amb cada troballa escrita i tancada per un commit.</li>
+<li><strong>Icona</strong> — l’art original es va generar amb Google AI Studio (Gemini) i es va reelaborar al projecte (la marca de quatre glífics, els gradients, els màsters vectorials i el paquet d’icones); els esbossos previs eren de ChatGPT. La procedència i la llicència són a <code>assets/icon/README.md</code> i <code>docs/icon-history.md</code>.</li>
+</ul>
+<h2 id="avaluació-de-models-locals">Avaluació de models locals</h2>
+<p>Banc de proves: revisió de canvis pendents amb models locals sobre una RTX 2060 de 12 GB i 32 GB de DDR4, d’Ollama a llama.cpp. El vaig fer, sobretot, per saber fins on podia arribar la inferència local si no tenia cap model en línia disponible. Vaig comparar els Qwen 3.5 i 3.6 de 35B-A3B, el Qwen 3.8 de 27B i el Gemma 4 de 26B amb diverses quantitzacions, i em vaig quedar amb <strong>Qwen3.6-35B-A3B UD-IQ3_S</strong> a 64k de context (32k amb visió): uns <strong>37 tok/s</strong>, contra els <strong>3,5 tok/s</strong> d’un dens de 27B. Pujar a IQ4_XS costava un <strong>28 % de velocitat</strong> sense millorar la revisió. Al núvol vaig provar Ollama Cloud, Codex i Claude Code, i em vaig quedar amb <strong>OpenCode Go amb DeepSeek 4.1 Flash</strong> pel cost/intel·ligència, amb el Qwen local com a fallback.</p>
+<p>Deu revisions del mateix diff amb set configuracions locals. El que comparo és el <strong>code review</strong> que em dona cada model: jo sé quins canvis hi ha i quins falten, i miro quin els encerta, quins s’inventa i quins se li escapen. Com que el codi és obert (AGPL), ho puc comprovar contra el repositori. I el mateix model, amb el mateix prompt, va trobar un forat en una passada i va donar un vistiplau fals en la següent: una sola mostra no demostra res.</p>
+<p>La tria no va per popularitat: miro cost per sessió, peticions per euro i retenció de dades (ZDR).</p>
+<p><a href="recreatium.html">Veure Recreatium</a> · <a href="mosaic.html">Veure Mosaic</a></p>
+</main>
+<footer class="site-footer">
+  <p><a href="../ca/index.html">Portfolio</a> · <a href="https://www.linkedin.com/in/oriolvilaro/">LinkedIn</a> · <a href="https://github.com/ovilaro">GitHub</a> · <a class="mail" data-mu="ovilaro" data-md="fastmail.com" hidden></a><noscript><span class="mail-ns">ovilaro [arrova] fastmail [punt] com</span></noscript></p>
+</footer>
+<script>
+document.querySelectorAll('a.lang').forEach(function (el) {
+  el.addEventListener('click', function () {
+    try { localStorage.setItem('portfolio-lang', el.dataset.lang); } catch (e) {}
+  });
+});
+document.querySelectorAll('a.mail').forEach(function (el) {
+  var addr = el.dataset.mu + '@' + el.dataset.md;
+  el.href = 'mailto:' + addr;
+  el.textContent = addr;
+  el.hidden = false;
+});
+</script>
+</body>
+</html>

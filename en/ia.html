@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11151B" media="(prefers-color-scheme: dark)">
+<title>AI and agents · Oriol Vilaró Roca</title>
+<meta name="description" content="AI and agents: how I work with models and agents on Mosaic (Flutter) and Recreatium (iOS), with the test bench and model evaluation.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Oriol Vilaró Roca">
+<meta property="og:title" content="AI and agents · Oriol Vilaró Roca">
+<meta property="og:description" content="AI and agents: how I work with models and agents on Mosaic (Flutter) and Recreatium (iOS), with the test bench and model evaluation.">
+<meta property="og:url" content="https://ovilaro.github.io/portfolio/en/ia.html">
+<meta property="og:image" content="https://ovilaro.github.io/portfolio/assets/ia/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site-header">
+  <div class="site-left">
+    <a class="back" href="../en/index.html">← Portfolio</a>
+    <a class="brand" href="../en/index.html">Oriol Vilaró Roca</a>
+  </div>
+  <nav class="langs" aria-label="Language / Idioma">
+    <a class="lang" data-lang="en" href="../en/ia.html">EN</a>
+    <a class="lang" data-lang="ca" href="../ca/ia.html">CA</a>
+    <a class="lang" data-lang="es" href="../es/ia.html">ES</a>
+    <a class="cv" href="cv.html">CV</a>
+  </nav>
+</header>
+<main>
+<h1 id="ai-and-agents">AI and agents</h1>
+<p>How I work with AI models and agents across two projects: Mosaic (Flutter) and Recreatium (native iOS). The rule is the same in both: the conventions live in the repository, I review every change and it is tested, and when choosing a model I look at cost, hit rate and data retention.</p>
+<h2 id="quick-facts">Quick facts</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Where</strong></td>
+<td>Mosaic (Flutter) and Recreatium (native iOS)</td>
+</tr>
+<tr>
+<td><strong>Tools</strong></td>
+<td>Codex, Claude Code, OpenCode, Plannotator</td>
+</tr>
+<tr>
+<td><strong>Local model</strong></td>
+<td>Qwen3.6-35B-A3B UD-IQ3_S on llama.cpp, on an RTX 2060 12 GB</td>
+</tr>
+<tr>
+<td><strong>Cloud</strong></td>
+<td>OpenCode Go with DeepSeek 4.1 Flash; also tried Ollama Cloud, Codex and Claude Code</td>
+</tr>
+<tr>
+<td><strong>Per task (Recreatium)</strong></td>
+<td>DeepSeek 4.1 Flash to plan and develop; GLM-5.3 to review the plan; GLM-5.3-flash to review the stages; Qwen3.8-max for a second technical review</td>
+</tr>
+<tr>
+<td><strong>Rules</strong></td>
+<td><code>AGENTS.md</code>, plan documents and the shared contract in the repository</td>
+</tr>
+<tr>
+<td><strong>Verification</strong></td>
+<td>Automated tests, contract verifier, diff review and manual QA</td>
+</tr>
+</tbody>
+</table>
+<h2 id="mosaic-flutter">Mosaic (Flutter)</h2>
+<p>Mosaic is the final project for the Flutter course (December 2025) and I developed it myself, with no AI tools. After the course I started learning agentic tools out of my own interest and practised with the app. Since April 2026 the sessions are agentic: I define the problem and the rules, the agent proposes the change and I review it, test it and commit it. Nothing reaches the repository without that review.</p>
+<ul>
+<li><strong>Conventions in the repository</strong> — <code>AGENTS.md</code> has been at the root since April 2026 and describes the architecture, the data model, theming, API rules and the widget catalogue; every session starts from the same context and the same rules instead of an improvised prompt.</li>
+<li><strong>Hard rules</strong> — generated files (<code>.g.dart</code> and the Hive schema) are never edited by hand: any model change goes through <code>build_runner</code>.</li>
+<li><strong>Work done under this flow</strong> — migration from Isar Community to Hive CE (which unblocked <code>build_runner</code> 2.15.1 → 2.16.1), CocoaPods replaced by Swift Package Manager on iOS and macOS, and an up-to-date toolchain.</li>
+</ul>
+<h2 id="recreatium-ios">Recreatium (iOS)</h2>
+<p>Recreatium, the native rewrite of Mosaic, was written with agents between 8 and 16 December 2026: the first version of the iOS client (phases IOS0a–IOS8a, without sync) in 73 commits. The principle is the same as in Mosaic, but here the workflow is more advanced: the models split the roles of planning, developing and reviewing, and agents can work in parallel on the three platforms —iOS, Android and the service— independently, each with its own file scope. The monorepo keeps the three products versioned together and lets them share the same contract (<code>shared/</code>). It is the project where working with agents has gone furthest: detailed specification, code review with different models, tests and five rounds of QA.</p>
+<ul>
+<li><strong>One model per role</strong> — <strong>DeepSeek 4.1 Flash</strong> to plan and develop; <strong>GLM-5.3</strong> to review the plan; <strong>GLM-5.3-flash</strong> to review the stages; <strong>Qwen3.8-max</strong> for a second technical review. Each phase (IOS0a, IOS0b, IOS1…) has a closed brief and its own set of files; the orchestrator is the only one that touches <code>shared/</code>, <code>docs/</code>, <code>AGENTS.md</code> and the root config.</li>
+<li><strong>The documents are the brief</strong> — each phase starts from its plan document (<code>docs/ios-plan.md</code>, <code>android-plan.md</code>, <code>server-plan.md</code>), which defines the work, the acceptance criteria and the tests. The contract (<code>shared/</code>) is the source of truth for data, and the verifier checks its schema, fixtures and merge rules.</li>
+<li><strong>Nothing is taken on trust</strong> — every phase must leave <code>swift build</code> and <code>xcodebuild build</code> green and add tests; the <code>MosaicCore</code> package runs 119 tests in seconds, and the 68 unit and 10 UI tests run on an iPhone. The contract verifier runs in GitHub Actions.</li>
+<li><strong>Generated project to avoid conflicts</strong> — the <code>.xcodeproj</code> is regenerated with XcodeGen and ignored by git, so two agents cannot collide on a binary file.</li>
+<li><strong>Learning note per phase</strong> — each phase closes with a short note in <code>docs/learning/</code> covering the concepts and an exercise.</li>
+<li><strong>Human review and QA</strong> — I review the changes; five manual QA rounds on a physical iPhone, with every finding written down and closed by a commit.</li>
+<li><strong>Icon</strong> — the original art was generated with Google AI Studio (Gemini) and reworked in the project (the four-glyph mark, the gradients, the vector masters and the icon bundle); the earlier drafts were from ChatGPT. Provenance and licence are in <code>assets/icon/README.md</code> and <code>docs/icon-history.md</code>.</li>
+</ul>
+<h2 id="local-model-evaluation">Local model evaluation</h2>
+<p>Test bench: reviewing pending changes with local models on an RTX 2060 12 GB and 32 GB of DDR4, moving from Ollama to llama.cpp. I did it mainly to find out how far local inference could go if I had no online model available. I compared the Qwen 3.5 and 3.6 35B-A3B, the Qwen 3.8 27B and the Gemma 4 26B across several quantisations, and settled on <strong>Qwen3.6-35B-A3B UD-IQ3_S</strong> at 64k of context (32k with vision): around <strong>37 tok/s</strong>, against <strong>3.5 tok/s</strong> for a 27B dense model. Going up to IQ4_XS cost <strong>28% of the speed</strong> with no better review. In the cloud I tried Ollama Cloud, Codex and Claude Code, and settled on <strong>OpenCode Go with DeepSeek 4.1 Flash</strong> for cost/intelligence, with the local Qwen as fallback.</p>
+<p>Ten revisions of the same diff across seven local configurations. What I compare is the <strong>code review</strong> each model gives me: I know which changes are there and which are missing, so I can see which one gets them right, which invents them and which misses them. The code is open (AGPL), so I can check it against the repository. And the same model, with the same prompt, found a gap on one run and gave a false pass on the next: one sample proves nothing.</p>
+<p>Tool choice isn’t about popularity: cost per session, requests per euro and data retention (ZDR).</p>
+<p><a href="recreatium.html">See Recreatium</a> · <a href="mosaic.html">See Mosaic</a></p>
+</main>
+<footer class="site-footer">
+  <p><a href="../en/index.html">Portfolio</a> · <a href="https://www.linkedin.com/in/oriolvilaro/">LinkedIn</a> · <a href="https://github.com/ovilaro">GitHub</a> · <a class="mail" data-mu="ovilaro" data-md="fastmail.com" hidden></a><noscript><span class="mail-ns">ovilaro [arrova] fastmail [punt] com</span></noscript></p>
+</footer>
+<script>
+document.querySelectorAll('a.lang').forEach(function (el) {
+  el.addEventListener('click', function () {
+    try { localStorage.setItem('portfolio-lang', el.dataset.lang); } catch (e) {}
+  });
+});
+document.querySelectorAll('a.mail').forEach(function (el) {
+  var addr = el.dataset.mu + '@' + el.dataset.md;
+  el.href = 'mailto:' + addr;
+  el.textContent = addr;
+  el.hidden = false;
+});
+</script>
+</body>
+</html>

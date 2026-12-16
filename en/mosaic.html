@@ -37,7 +37,7 @@
 <main>
 <h1 id="mosaic">Mosaic</h1>
 <p>A leisure-management app built with Flutter to catalogue games and books in one place: online database search, progress status and a waterfall grid of cover art. Everything is stored on the device, no account required.</p>
-<p>It started as the final project for the Flutter course (December 2025) and has kept growing since.</p>
+<p>It started as the final project for the Flutter course (December 2025) and has kept growing since. I built it myself, with no AI tools; agents arrived later, in 2026, as a practice ground to learn how to use them. The agent workflow and model evaluation have a page of their own: <a href="ia.html">AI and agents</a>.</p>
 <h2 id="delivery-video-december-2025">Delivery video (December 2025)</h2>
 <p>Recorded as the course wrapped up, before the project kept growing.</p>
 <div class="video portrait">
@@ -105,23 +105,11 @@ Your browser can’t play this video. <a href="../assets/mosaic/entrega-curs.mp4
 <li><strong>Offline-first</strong> — local data with Hive CE, no account.</li>
 <li><strong>Adaptive layout (in progress)</strong> — from 900 px wide (e.g. macOS desktop), the grid and item detail sit side by side; at very wide widths, the detail body splits into two columns.</li>
 </ul>
-<h2 id="method">Method</h2>
-<p>I took the Flutter course to learn, and the final project was Mosaic. Once it ended I wanted to learn agentic programming and used Mosaic as a practice ground: the goal was learning to work with agents, and the app improved as a side effect. The project has been run that way ever since: a conventions document in the repository, <code>AGENTS.md</code>, describes the architecture, the data model, theming, API rules and the widget catalogue, and every session starts from the same context and the same rules instead of an improvised prompt.</p>
-<ul>
-<li><strong>Conventions in the repository</strong> — <code>AGENTS.md</code> has been at the root since April 2026 and is revised as the project changes.</li>
-<li><strong>Hard rules</strong> — generated files (<code>.g.dart</code> and the Hive schema) are never edited by hand: any model change goes through <code>build_runner</code>.</li>
-<li><strong>Work done under this flow</strong> — migration from Isar Community to Hive CE (which unblocked <code>build_runner</code> 2.15.1 → 2.16.1), CocoaPods replaced by Swift Package Manager on iOS and macOS, and an up-to-date toolchain (Flutter 3.47.6, AGP 9.1.0, Gradle 9.3.1, Kotlin 2.4.0).</li>
-</ul>
-<h3 id="written-by-me-agents-came-later">Written by me; agents came later</h3>
-<p>Mosaic is the final project for the Flutter course (December 2025) and I developed it myself, with no AI tools. After the course I started learning agentic tools out of my own interest and practised with the app. Since April 2026 the sessions are agentic: I define the problem and the rules, the agent proposes the change and I review it, test it and commit it. Nothing reaches the repository without that review.</p>
-<h3 id="agent-evaluation">Agent evaluation</h3>
-<p>Test bench: reviewing pending changes with local models on an RTX 2060 12 GB and 32 GB of DDR4, moving from Ollama to llama.cpp. I compared the Qwen 3.5 and 3.6 35B-A3B, the Qwen 3.8 27B and the Gemma 4 26B across several quantisations, and settled on <strong>Qwen3.6-35B-A3B UD-IQ3_S</strong> at 64k of context (32k with vision): around <strong>37 tok/s</strong>, against <strong>3.5 tok/s</strong> for a 27B dense model. Going up to IQ4_XS cost <strong>28% of the speed</strong> with no better review. In the cloud I tried Ollama Cloud, Codex and Claude Code, and settled on <strong>OpenCode Go with DeepSeek 4.1 Flash</strong> for cost/intelligence, with the local Qwen as fallback.</p>
-<p>Ten revisions of the same diff across seven local configurations. What I compare is the <strong>code review</strong> each model gives me: I know which changes are there and which are missing, so I can see which one gets them right, which invents them and which misses them. The code is open (AGPL), so I can check it against the repository. And the same model, with the same prompt, found a gap on one run and gave a false pass on the next: one sample proves nothing.</p>
-<p>Tool choice isn’t about popularity: cost per session, requests per euro and data retention (ZDR).</p>
 <h2 id="technical-decisions">Technical decisions</h2>
 <ul>
 <li><strong>Hive CE instead of Isar</strong> — Isar Community had all but stopped being maintained, which blocked Flutter upgrades. The migration was my call and I did it quickly with AI assistance; the app had no production data yet, so there was nothing to lose. The result: Flutter upgrades unblocked and <code>build_runner</code> up to date (2.15.1 → 2.16.1).</li>
 <li><strong>Swift Package Manager instead of CocoaPods</strong> — CocoaPods is in maintenance mode and its registry became read-only on 2 December 2026; Flutter already defaults to Swift Package Manager. I migrated the project so it wouldn’t be stuck without dependency updates. The result: native builds on iOS and macOS, with no pods in between.</li>
+<li><strong>Up-to-date toolchain</strong> — Flutter 3.47.6, AGP 9.1.0, Gradle 9.3.1, Kotlin 2.4.0.</li>
 </ul>
 <h2 id="screenshots">Screenshots</h2>
 <h3 id="delivery-screenshots-december-2025">Delivery screenshots (December 2025)</h3>

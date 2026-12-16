@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11151B" media="(prefers-color-scheme: dark)">
+<title>Recreatium · Oriol Vilaró Roca</title>
+<meta name="description" content="Recreatium: native rewrite of Mosaic in Swift and SwiftUI to catalogue games and books, with 197 tests and 5 QA rounds.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Oriol Vilaró Roca">
+<meta property="og:title" content="Recreatium · Oriol Vilaró Roca">
+<meta property="og:description" content="Recreatium: native rewrite of Mosaic in Swift and SwiftUI to catalogue games and books, with 197 tests and 5 QA rounds.">
+<meta property="og:url" content="https://ovilaro.github.io/portfolio/en/recreatium.html">
+<meta property="og:image" content="https://ovilaro.github.io/portfolio/assets/recreatium/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<header class="site-header">
+  <div class="site-left">
+    <a class="back" href="../en/index.html">← Portfolio</a>
+    <a class="brand" href="../en/index.html">Oriol Vilaró Roca</a>
+  </div>
+  <nav class="langs" aria-label="Language / Idioma">
+    <a class="lang" data-lang="en" href="../en/recreatium.html">EN</a>
+    <a class="lang" data-lang="ca" href="../ca/recreatium.html">CA</a>
+    <a class="lang" data-lang="es" href="../es/recreatium.html">ES</a>
+    <a class="cv" href="cv.html">CV</a>
+  </nav>
+</header>
+<main>
+<h1 id="recreatium">Recreatium</h1>
+<p>A native iOS app built with Swift and SwiftUI to catalogue games and books: search on IGDB and Open Library, three shelves and a waterfall grid of cover art. The collection lives on the device, works without a connection and does not ask for an account.</p>
+<p>It is the native rewrite of Mosaic (the Flutter app): same data contract, native clients and, later on, an optional sync service. Only the iOS client exists today; Android and the service are pending.</p>
+<h2 id="quick-facts">Quick facts</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Role</strong></td>
+<td>Design and development, solo</td>
+</tr>
+<tr>
+<td><strong>Year</strong></td>
+<td>2026–present</td>
+</tr>
+<tr>
+<td><strong>Platforms</strong></td>
+<td>iOS (Android and sync service pending)</td>
+</tr>
+<tr>
+<td><strong>Technology</strong></td>
+<td>Swift 6, SwiftUI, Liquid Glass, GRDB (SQLite), strict concurrency</td>
+</tr>
+<tr>
+<td><strong>Shared contract</strong></td>
+<td>SQL schema, JSON schema, fixtures, deterministic ids and merge rules, validated by a verifier</td>
+</tr>
+<tr>
+<td><strong>Tests</strong></td>
+<td>197 automated (119 package, 68 unit and 10 UI tests on device), plus the contract verifier and 5 manual QA rounds</td>
+</tr>
+<tr>
+<td><strong>Status</strong></td>
+<td>0.1.0 (1) on internal TestFlight; in Beta App Review</td>
+</tr>
+<tr>
+<td><strong>Licence</strong></td>
+<td>AGPL-3.0</td>
+</tr>
+<tr>
+<td><strong>Code</strong></td>
+<td><a href="https://github.com/ovilaro/recreatium">github.com/ovilaro/recreatium</a> · <a href="https://ovilaro.github.io/recreatium/">Site</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="context">Context</h2>
+<ul>
+<li><strong>Why a rewrite</strong> — Mosaic, the 2025 app, was built in Flutter. Recreatium takes its contract (models, schema, ids and merge rules) and brings it to native clients. The reason is threefold: to go deeper into agentic programming, to bring my iOS native development up to date and, in the near future, to learn Android and the service, so as to be able to build a complete product.</li>
+<li><strong>The proposition</strong> — the same one: an app to manage the leisure we want to consume, local-first, with no account and no telemetry. The optional sync, still pending, is designed so the collection is encrypted on the device and the server cannot read it.</li>
+<li><strong>The method</strong> — this is the project where working with agents has gone furthest: detailed specification, code review with different models, automated tests and five QA rounds. The workflow and verification are on the <a href="ia.html">AI and agents</a> page.</li>
+</ul>
+<h2 id="features">Features</h2>
+<ul>
+<li><strong>Search and add</strong> — games via IGDB, books via Open Library.</li>
+<li><strong>Three shelves</strong> — Not Started, In Progress and Finished, with a waterfall grid of covers.</li>
+<li><strong>Detail</strong> — cover, description, excerpts, metadata table, status change, share and delete.</li>
+<li><strong>Filters and sort</strong> — by category and by date added or modified, ascending or descending.</li>
+<li><strong>Offline-first</strong> — the collection lives in a local database and the app works in airplane mode.</li>
+<li><strong>Themes</strong> — light, dark or follow the system.</li>
+<li><strong>Export and import</strong> — a readable JSON file to move the collection between devices; importing replaces the local collection.</li>
+<li><strong>Settings and about</strong> — appearance, app details, licence and library acknowledgements, privacy statement and the data actions.</li>
+<li><strong>No telemetry</strong> — no analytics, no tracking, no third-party SDKs in the clients.</li>
+</ul>
+<h2 id="tests-and-qa">Tests and QA</h2>
+<ul>
+<li><strong>Three automated layers</strong> — 119 package tests (models, GRDB store with migrations, networking with a stub, fixtures and settings), 68 app unit tests (view-model state machines with fake repositories) and 10 UI tests on an iPhone (the four tabs, search, filters, status changes, delete, XXXL legibility and settings).</li>
+<li><strong>Contract verifier</strong> — a Python script validates the SQL schema, the JSON schema, the fixtures, the deterministic ids and the merge rules; the Android and service implementations will have to pass it the same way iOS does. It runs in GitHub Actions.</li>
+<li><strong>Five manual QA rounds</strong> — on a physical iPhone, with each finding written down along with the options and the decision, and closed by a commit. Round 1 found eight issues (image caching, filter state, tab bar, search recents, delete confirmation, empty share); rounds 2 to 5 found four, two, two and three more.</li>
+</ul>
+<h2 id="technical-decisions">Technical decisions</h2>
+<ul>
+<li><strong>Swift 6 and strict concurrency</strong> — the app and the <code>MosaicCore</code> package build in Swift 6 mode with complete concurrency checking; the core has no SwiftUI dependency and runs under <code>swift test</code> in seconds, without a simulator.</li>
+<li><strong>GRDB over SQLite</strong> — the collection lives in a local database with versioned migrations.</li>
+<li><strong>Shared contract</strong> — <code>shared/</code> defines the SQL schema, the JSON schema, the fixtures, the deterministic ids and the merge rules, so the clients cannot diverge. The monorepo versions the three products together.</li>
+<li><strong>Blind server (design)</strong> — if sync is enabled, items are encrypted on the device with AES-256-GCM and the service stores only opaque blobs; anonymous account, sync key and QR pairing. It is not implemented yet.</li>
+<li><strong>Readable export</strong> — JSON with <code>format</code> and <code>schemaVersion</code>; importing replaces the local collection in one transaction, and nothing is ever really deleted (tombstones).</li>
+<li><strong>No telemetry</strong> — no analytics, no tracking, no third-party SDKs.</li>
+</ul>
+<h2 id="status-and-next-steps">Status and next steps</h2>
+<ul>
+<li><strong>Done</strong> — first version of the iOS client (phases IOS0a–IOS8a, without sync): search, shelves, detail, filters, settings and export/import.</li>
+<li><strong>Now</strong> — 0.1.0 (1) installed through internal TestFlight and in Beta App Review; testing on a physical iPhone.</li>
+<li><strong>Pending</strong> — Android client with Jetpack Compose and sync service with TypeScript, Fastify and Postgres, and the remaining phases up to the App Store.</li>
+</ul>
+<h2 id="screenshots">Screenshots</h2>
+<img loading="lazy" decoding="async" src="../assets/recreatium/shelf-light.jpg" alt="Recreatium: Not Started shelf with a grid of game and book covers">
+
+<img loading="lazy" decoding="async" src="../assets/recreatium/search-results.jpg" alt="Recreatium: search results for a game, with add and remove buttons on each result">
+
+<img loading="lazy" decoding="async" src="../assets/recreatium/filter-sheet.jpg" alt="Recreatium: filter sheet with the Games and Books toggles">
+
+<img loading="lazy" decoding="async" src="../assets/recreatium/sort-menu.jpg" alt="Recreatium: sort menu by date added or modified">
+
+<img loading="lazy" decoding="async" src="../assets/recreatium/detail-game-top.jpg" alt="Recreatium: a game detail screen with cover, status control and description">
+
+<img loading="lazy" decoding="async" src="../assets/recreatium/detail-game-bottom.jpg" alt="Recreatium: the lower part of a game detail with storyline and metadata">
+
+<img loading="lazy" decoding="async" src="../assets/recreatium/detail-book-top.jpg" alt="Recreatium: a book detail screen with cover, status control and description">
+
+<img loading="lazy" decoding="async" src="../assets/recreatium/detail-book-excerpt.jpg" alt="Recreatium: a book’s excerpt, first sentence and subjects">
+
+<img loading="lazy" decoding="async" src="../assets/recreatium/detail-book-metadata.jpg" alt="Recreatium: a book’s metadata table with publisher, ISBN, pages and characters">
+
+<img loading="lazy" decoding="async" src="../assets/recreatium/shelf-scrolled.jpg" alt="Recreatium: the shelf scrolled in dark mode, with games and books">
+
+<img loading="lazy" decoding="async" src="../assets/recreatium/detail-dark-top.jpg" alt="Recreatium: a detail screen in dark mode with cover, status control and description">
+
+<img loading="lazy" decoding="async" src="../assets/recreatium/detail-dark-bottom.jpg" alt="Recreatium: the dark-mode detail continued with storyline and metadata">
+
+<p><em>iPhone screenshots; the interface is in English, as in the repository documents. They are from the December 2026 build, before the rename to Recreatium.</em></p>
+</main>
+<footer class="site-footer">
+  <p><a href="../en/index.html">Portfolio</a> · <a href="https://www.linkedin.com/in/oriolvilaro/">LinkedIn</a> · <a href="https://github.com/ovilaro">GitHub</a> · <a class="mail" data-mu="ovilaro" data-md="fastmail.com" hidden></a><noscript><span class="mail-ns">ovilaro [arrova] fastmail [punt] com</span></noscript></p>
+</footer>
+<script>
+document.querySelectorAll('a.lang').forEach(function (el) {
+  el.addEventListener('click', function () {
+    try { localStorage.setItem('portfolio-lang', el.dataset.lang); } catch (e) {}
+  });
+});
+document.querySelectorAll('a.mail').forEach(function (el) {
+  var addr = el.dataset.mu + '@' + el.dataset.md;
+  el.href = 'mailto:' + addr;
+  el.textContent = addr;
+  el.hidden = false;
+});
+</script>
+</body>
+</html>
