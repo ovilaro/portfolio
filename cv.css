@@ -55,6 +55,10 @@
 .cv-page a { color: var(--accent); }
 
 .jobtitle { font-weight: 700; }
+.jobtitle::before { content: "• "; color: var(--accent-dark); }
+.job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin: 16px 0 2px; }
+.job-date { color: var(--muted); font-weight: 400; font-size: 0.92em; white-space: nowrap; }
+.job-head + p { margin-left: 1.2em; }
 
 @media print {
   .site-header, .site-footer { display: none !important; }
